@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Black latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-23 17:47+0000\n"
+"POT-Creation-Date: 2026-11-30 21:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -99,10 +99,44 @@ msgid ""
 msgstr ""
 
 #: ../../../usage_and_configuration/black_as_a_server.md:58
-msgid "Protocol"
+msgid "Command-line client"
 msgstr ""
 
 #: ../../../usage_and_configuration/black_as_a_server.md:60
+msgid ""
+"`blackd-format` formats files through a running `blackd` from the command "
+"line. It only uses the Python standard library, so it is installed with "
+"plain `pip install black` and starts faster than `black` itself, which makes "
+"it a good fit for editor integrations and hooks that format one file at a "
+"time. It is separate from `BlackDClient` above, which is an asyncio library "
+"for Python programs and needs the `[d]` extra."
+msgstr ""
+
+#: ../../../usage_and_configuration/black_as_a_server.md:66
+msgid ""
+"blackd &\n"
+"blackd-format src/app.py src/models.py\n"
+"blackd-format --check --diff -l 100 src/app.py\n"
+"cat src/app.py | blackd-format -   # formatted code is written to standard "
+"output\n"
+msgstr ""
+
+#: ../../../usage_and_configuration/black_as_a_server.md:73
+msgid ""
+"Files are sent to `blackd` in parallel, one request each, with at most `--"
+"workers` (default 10) requests at a time. The formatting options match "
+"_Black_'s and are sent as the request headers described below. Unlike "
+"_Black_, `blackd-format` does not read `pyproject.toml` and does not search "
+"directories, so pass the options and files you want explicitly. It exits "
+"with 1 when `--check` finds files that would change, and with 123 when any "
+"file could not be formatted."
+msgstr ""
+
+#: ../../../usage_and_configuration/black_as_a_server.md:84
+msgid "Protocol"
+msgstr ""
+
+#: ../../../usage_and_configuration/black_as_a_server.md:86
 msgid ""
 "`blackd` only accepts `POST` requests at the `/` path. The body of the "
 "request should contain the python source code to be formatted, encoded "
@@ -111,7 +145,7 @@ msgid ""
 "to 5 MiB by default; use `--max-body-size` to change that limit."
 msgstr ""
 
-#: ../../../usage_and_configuration/black_as_a_server.md:66
+#: ../../../usage_and_configuration/black_as_a_server.md:92
 msgid ""
 "There are a few HTTP headers that control how the source code is formatted. "
 "These correspond to command line flags for _Black_. There is one exception "
@@ -119,50 +153,50 @@ msgid ""
 "otherwise the request is rejected with `HTTP 501` (Not Implemented)."
 msgstr ""
 
-#: ../../../usage_and_configuration/black_as_a_server.md:71
+#: ../../../usage_and_configuration/black_as_a_server.md:97
 msgid "The headers controlling how source code is formatted are:"
 msgstr ""
 
-#: ../../../usage_and_configuration/black_as_a_server.md:73
+#: ../../../usage_and_configuration/black_as_a_server.md:99
 msgid "`X-Line-Length`: corresponds to the `--line-length` command line flag."
 msgstr ""
 
-#: ../../../usage_and_configuration/black_as_a_server.md:74
+#: ../../../usage_and_configuration/black_as_a_server.md:100
 msgid ""
 "`X-Skip-Source-First-Line`: corresponds to the `--skip-source-first-line` "
 "command line flag. If present and its value is not an empty string, the "
 "first line of the source code will be ignored."
 msgstr ""
 
-#: ../../../usage_and_configuration/black_as_a_server.md:77
+#: ../../../usage_and_configuration/black_as_a_server.md:103
 msgid ""
 "`X-Skip-String-Normalization`: corresponds to the `--skip-string-"
 "normalization` command line flag. If present and its value is not the empty "
 "string, no string normalization will be performed."
 msgstr ""
 
-#: ../../../usage_and_configuration/black_as_a_server.md:80
+#: ../../../usage_and_configuration/black_as_a_server.md:106
 msgid ""
 "`X-Skip-Magic-Trailing-Comma`: corresponds to the `--skip-magic-trailing-"
 "comma` command line flag. If present and its value is not an empty string, "
 "trailing commas will not be used as a reason to split lines."
 msgstr ""
 
-#: ../../../usage_and_configuration/black_as_a_server.md:83
+#: ../../../usage_and_configuration/black_as_a_server.md:109
 msgid ""
 "`X-Preview`: corresponds to the `--preview` command line flag. If present "
 "and its value is not an empty string, experimental and potentially "
 "disruptive style changes will be used."
 msgstr ""
 
-#: ../../../usage_and_configuration/black_as_a_server.md:86
+#: ../../../usage_and_configuration/black_as_a_server.md:112
 msgid ""
 "`X-Unstable`: corresponds to the `--unstable` command line flag. If present "
 "and its value is not an empty string, experimental style changes that are "
 "known to be buggy will be used."
 msgstr ""
 
-#: ../../../usage_and_configuration/black_as_a_server.md:89
+#: ../../../usage_and_configuration/black_as_a_server.md:115
 msgid ""
 "`X-Enable-Unstable-Feature`: corresponds to the `--enable-unstable-feature` "
 "flag. The contents of the flag must be a comma-separated list of unstable "
@@ -170,13 +204,13 @@ msgid ""
 "feature2`."
 msgstr ""
 
-#: ../../../usage_and_configuration/black_as_a_server.md:92
+#: ../../../usage_and_configuration/black_as_a_server.md:118
 msgid ""
 "`X-Fast-Or-Safe`: if set to `fast`, `blackd` will act as _Black_ does when "
 "passed the `--fast` command line flag."
 msgstr ""
 
-#: ../../../usage_and_configuration/black_as_a_server.md:94
+#: ../../../usage_and_configuration/black_as_a_server.md:120
 msgid ""
 "`X-Python-Variant`: if set to `pyi`, `blackd` will act as _Black_ does when "
 "passed the `--pyi` command line flag. Otherwise, its value must correspond "
@@ -185,51 +219,51 @@ msgid ""
 "Python 3.5 and 3.6, set the header to `py3.5,py3.6`."
 msgstr ""
 
-#: ../../../usage_and_configuration/black_as_a_server.md:99
+#: ../../../usage_and_configuration/black_as_a_server.md:125
 msgid ""
 "`X-Diff`: corresponds to the `--diff` command line flag. If present, a diff "
 "of the formats will be output."
 msgstr ""
 
-#: ../../../usage_and_configuration/black_as_a_server.md:102
+#: ../../../usage_and_configuration/black_as_a_server.md:128
 msgid ""
 "If any of these headers are set to invalid values, `blackd` returns a `HTTP "
 "400` error response, mentioning the name of the problematic header in the "
 "message body."
 msgstr ""
 
-#: ../../../usage_and_configuration/black_as_a_server.md:105
+#: ../../../usage_and_configuration/black_as_a_server.md:131
 msgid ""
 "Apart from the above, `blackd` can produce the following response codes:"
 msgstr ""
 
-#: ../../../usage_and_configuration/black_as_a_server.md:107
+#: ../../../usage_and_configuration/black_as_a_server.md:133
 msgid ""
 "`HTTP 204`: If the input is already well-formatted. The response body is "
 "empty."
 msgstr ""
 
-#: ../../../usage_and_configuration/black_as_a_server.md:108
+#: ../../../usage_and_configuration/black_as_a_server.md:134
 msgid ""
 "`HTTP 200`: If formatting was needed on the input. The response body "
 "contains the blackened Python code, and the `Content-Type` header is set "
 "accordingly."
 msgstr ""
 
-#: ../../../usage_and_configuration/black_as_a_server.md:110
+#: ../../../usage_and_configuration/black_as_a_server.md:136
 msgid ""
 "`HTTP 400`: If the input contains a syntax error, cannot be decoded using "
 "the requested charset, or specifies an unknown charset. Details of the error "
 "are returned in the response body."
 msgstr ""
 
-#: ../../../usage_and_configuration/black_as_a_server.md:113
+#: ../../../usage_and_configuration/black_as_a_server.md:139
 msgid ""
 "`HTTP 500`: If there was any other kind of error while trying to format the "
 "input. The response body contains a textual representation of the error."
 msgstr ""
 
-#: ../../../usage_and_configuration/black_as_a_server.md:116
+#: ../../../usage_and_configuration/black_as_a_server.md:142
 msgid ""
 "The response headers include a `X-Black-Version` header containing the "
 "version of _Black_."
