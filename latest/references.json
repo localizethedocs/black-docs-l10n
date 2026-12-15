@@ -37,9 +37,9 @@
     "branch" : "main",
     "commit" : 
     {
-      "date" : "2026-10-23 10:52:04 -0600",
-      "hash" : "165b9e293354760104fed7482c6466f510a44188",
-      "title" : "Fix crash on `# fmt: skip` on a bracket followed by `if`/`else` (#5586)"
+      "date" : "2026-12-09 13:20:18 -0700",
+      "hash" : "6afc958c2591bde57e9ff1c10896e8e2ff5b0dd1",
+      "title" : "Keep bracket hugging consistent with nested magic trailing commas (#5837)"
     }
   },
   "type" : "branch",
