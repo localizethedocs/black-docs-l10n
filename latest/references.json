@@ -37,9 +37,9 @@
     "branch" : "main",
     "commit" : 
     {
-      "date" : "2026-10-23 10:52:04 -0600",
-      "hash" : "165b9e293354760104fed7482c6466f510a44188",
-      "title" : "Fix crash on `# fmt: skip` on a bracket followed by `if`/`else` (#5586)"
+      "date" : "2026-12-19 18:11:18 -0700",
+      "hash" : "c518f0f3ee40638905451910a193891d7d969e77",
+      "title" : "Format stdin alongside files in the same Black invocation (#5894)"
     }
   },
   "type" : "branch",

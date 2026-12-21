@@ -8,33 +8,37 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Black latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-12 17:59+0000\n"
+"POT-Creation-Date: 2026-12-21 17:58+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../../../integrations/source_version_control.md:1
-msgid "Version control integration"
+#: ../../../integrations/pre-commit.md:1
+msgid "Pre-commit integration"
 msgstr ""
 
-#: ../../../integrations/source_version_control.md:3
+#: ../../../integrations/pre-commit.md:3
 msgid ""
-"Use [pre-commit](https://pre-commit.com/). Once you [have it installed]"
-"(https://pre-commit.com/#install), add this to the `.pre-commit-config.yaml` "
-"in your repository:"
+"Pre-commit can run Black as a hook before every commit, ensuring formatting "
+"is never forgotten."
 msgstr ""
 
-#: ../../../integrations/source_version_control.md:7
+#: ../../../integrations/pre-commit.md:6
+msgid ""
+"[Install pre-commit](https://pre-commit.com/#install) and add this to the "
+"`.pre-commit-config.yaml` in your repository:"
+msgstr ""
+
+#: ../../../integrations/pre-commit.md:9
 msgid ""
 "repos:\n"
 "  # Using this mirror lets us use mypyc-compiled black, which is about 2x "
 "faster\n"
 "  - repo: https://github.com/psf/black-pre-commit-mirror\n"
-"    rev: 26.10.1\n"
+"    rev: 26.12.0\n"
 "    hooks:\n"
 "      - id: black\n"
 "        # It is recommended to specify the latest version of Python\n"
@@ -44,12 +48,12 @@ msgid ""
 "        language_version: python3.11\n"
 msgstr ""
 
-#: ../../../integrations/source_version_control.md:21
+#: ../../../integrations/pre-commit.md:23
 msgid ""
 "Feel free to switch out the `rev` value to a different version of Black."
 msgstr ""
 
-#: ../../../integrations/source_version_control.md:23
+#: ../../../integrations/pre-commit.md:25
 msgid ""
 "Note if you'd like to use a specific commit in `rev`, you'll need to swap "
 "the repo specified from the mirror to https://github.com/psf/black. We "
@@ -57,42 +61,42 @@ msgid ""
 "auto update as you may expect][pre-commit-mutable-rev]."
 msgstr ""
 
-#: ../../../integrations/source_version_control.md:28
+#: ../../../integrations/pre-commit.md:30
 msgid "Jupyter Notebooks"
 msgstr ""
 
-#: ../../../integrations/source_version_control.md:30
+#: ../../../integrations/pre-commit.md:32
 msgid ""
 "There is an alternate hook `black-jupyter` that expands the targets of "
 "`black` to include Jupyter Notebooks. To use this hook, simply replace the "
 "hook's `id: black` with `id: black-jupyter` in the `.pre-commit-config.yaml`:"
 msgstr ""
 
-#: ../../../integrations/source_version_control.md:34
+#: ../../../integrations/pre-commit.md:36
 msgid ""
 "repos:\n"
 "  - repo: https://github.com/psf/black-pre-commit-mirror\n"
-"    rev: 26.10.1\n"
+"    rev: 26.12.0\n"
 "    hooks:\n"
 "      - id: black-jupyter\n"
 "        language_version: python3.11\n"
 msgstr ""
 
-#: ../../../integrations/source_version_control.md:44
+#: ../../../integrations/pre-commit.md:46
 msgid "The `black-jupyter` hook became available in version 21.8b0."
 msgstr ""
 
-#: ../../../integrations/source_version_control.md:47
+#: ../../../integrations/pre-commit.md:49
 msgid ""
 "See the [Jupyter Notebooks guide](../guides/"
 "using_black_with_jupyter_notebooks.md) for more details."
 msgstr ""
 
-#: ../../../integrations/source_version_control.md:50
+#: ../../../integrations/pre-commit.md:52
 msgid "Excluding files with pre-commit"
 msgstr ""
 
-#: ../../../integrations/source_version_control.md:52
+#: ../../../integrations/pre-commit.md:54
 msgid ""
 "When using pre-commit, there's an important distinction in how file "
 "exclusions work. Pre-commit passes files directly to Black via the command "
@@ -101,46 +105,46 @@ msgid ""
 "files discovered during recursive directory traversal."
 msgstr ""
 
-#: ../../../integrations/source_version_control.md:58
+#: ../../../integrations/pre-commit.md:60
 msgid "To exclude files when using pre-commit, you have two options:"
 msgstr ""
 
-#: ../../../integrations/source_version_control.md:60
+#: ../../../integrations/pre-commit.md:62
 msgid "Option 1: Use pre-commit's exclude (Recommended)"
 msgstr ""
 
-#: ../../../integrations/source_version_control.md:62
+#: ../../../integrations/pre-commit.md:64
 msgid "Configure exclusions directly in `.pre-commit-config.yaml`:"
 msgstr ""
 
-#: ../../../integrations/source_version_control.md:64
+#: ../../../integrations/pre-commit.md:66
 msgid ""
 "repos:\n"
 "  - repo: https://github.com/psf/black-pre-commit-mirror\n"
-"    rev: 26.10.1\n"
+"    rev: 26.12.0\n"
 "    hooks:\n"
 "      - id: black\n"
 "        exclude: ^migrations/|^generated/\n"
 msgstr ""
 
-#: ../../../integrations/source_version_control.md:73
+#: ../../../integrations/pre-commit.md:75
 msgid ""
 "This is the recommended approach because pre-commit filters files before "
 "passing them to Black, avoiding unnecessary processing."
 msgstr ""
 
-#: ../../../integrations/source_version_control.md:76
+#: ../../../integrations/pre-commit.md:78
 msgid "Option 2: Use Black's force-exclude in pyproject.toml"
 msgstr ""
 
-#: ../../../integrations/source_version_control.md:78
+#: ../../../integrations/pre-commit.md:80
 msgid ""
 "Black's `force-exclude` configuration option excludes files even when they "
 "are passed explicitly as command-line arguments (which is how pre-commit "
 "invokes Black). Simply add the pattern to your `pyproject.toml`:"
 msgstr ""
 
-#: ../../../integrations/source_version_control.md:82
+#: ../../../integrations/pre-commit.md:84
 msgid ""
 "[tool.black]\n"
 "force-exclude = '''\n"
@@ -151,13 +155,13 @@ msgid ""
 "'''\n"
 msgstr ""
 
-#: ../../../integrations/source_version_control.md:92
+#: ../../../integrations/pre-commit.md:94
 msgid ""
-"Black automatically reads this configuration—no additional CLI arguments are "
-"needed in your `.pre-commit-config.yaml`."
+"Both pre-commit and the Black CLI automatically read this configuration. No "
+"additional config is needed in `.pre-commit-config.yaml` or on the CLI."
 msgstr ""
 
-#: ../../../integrations/source_version_control.md:96
+#: ../../../integrations/pre-commit.md:98
 msgid ""
 "The `force-exclude` option was added in version 20.8b0 specifically to "
 "support workflows where files are passed directly via CLI, such as pre-"
