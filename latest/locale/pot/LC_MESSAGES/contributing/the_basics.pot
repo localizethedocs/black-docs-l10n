@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Black latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-12 17:59+0000\n"
+"POT-Creation-Date: 2026-12-28 18:58+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -37,8 +37,8 @@ msgstr ""
 
 #: ../../../contributing/the_basics.md:9
 msgid ""
-"Development on the latest version of Python is preferred. You can use any "
-"operating system."
+"Development requires Python 3.13+; the latest version is preferred. You can "
+"use any operating system."
 msgstr ""
 
 #: ../../../contributing/the_basics.md:12
@@ -79,16 +79,18 @@ msgid ""
 "(.venv)$ tox -e run_self # Format Black itself (required!)\n"
 "(.venv)$ pre-commit run -a # Linting\n"
 "(.venv)$ tox -e py # Unit tests (also run by CI)\n"
+"(.venv)$ tox -e min-deps # Unit tests with the lowest supported dependencies "
+"(also run by CI)\n"
 "(.venv)$ tox -e fuzz # Fuzz testing (optional)\n"
 "\n"
 "(.venv)$ tox --parallel=auto # Run format, tests, and fuzz in parallel\n"
 msgstr ""
 
-#: ../../../contributing/the_basics.md:44
+#: ../../../contributing/the_basics.md:45
 msgid "News / Changelog Requirement"
 msgstr ""
 
-#: ../../../contributing/the_basics.md:46
+#: ../../../contributing/the_basics.md:47
 msgid ""
 "`Black` has CI that will check for an entry corresponding to your PR in "
 "`CHANGES.md`. If you feel your PR does not require a changelog entry, please "
@@ -97,35 +99,35 @@ msgid ""
 "added below the appropriate header:"
 msgstr ""
 
-#: ../../../contributing/the_basics.md:51
+#: ../../../contributing/the_basics.md:52
 msgid "- `Black` is now more awesome (#X)\n"
 msgstr ""
 
-#: ../../../contributing/the_basics.md:55
+#: ../../../contributing/the_basics.md:56
 msgid ""
 "Note that X should be your PR number, not issue number! To workout X, you "
 "may use [Next PR Number](https://ichard26.github.io/next-pr-number/?"
 "owner=psf&name=black)."
 msgstr ""
 
-#: ../../../contributing/the_basics.md:58
+#: ../../../contributing/the_basics.md:59
 msgid ""
 "The description should be no more than two sentences and should accurately "
 "describe the user-facing change. Avoid referencing Black internals or the "
 "implementation details of the change."
 msgstr ""
 
-#: ../../../contributing/the_basics.md:62
+#: ../../../contributing/the_basics.md:63
 msgid ""
 "This saves a lot of release overhead as the releaser does not need to work "
 "out what to add to the `CHANGES.md` for each commit."
 msgstr ""
 
-#: ../../../contributing/the_basics.md:65
+#: ../../../contributing/the_basics.md:66
 msgid "Style Changes"
 msgstr ""
 
-#: ../../../contributing/the_basics.md:67
+#: ../../../contributing/the_basics.md:68
 msgid ""
 "If a change would affect the advertised code style, please modify [the "
 "documentation](https://black.readthedocs.io/en/latest/the_black_code_style/"
@@ -133,7 +135,7 @@ msgid ""
 "in formatting don't need to be mentioned separately."
 msgstr ""
 
-#: ../../../contributing/the_basics.md:72
+#: ../../../contributing/the_basics.md:73
 msgid ""
 "Please familiarize yourself with our [stability policy](labels/stability-"
 "policy). Most style changes must be added to the `--preview` style. "
@@ -141,7 +143,7 @@ msgid ""
 "formatted file."
 msgstr ""
 
-#: ../../../contributing/the_basics.md:76
+#: ../../../contributing/the_basics.md:77
 msgid ""
 "New formatting styles are implemented by adding a new item to the `Preview` "
 "enum in `mode.py`. The name of this style should accurately summarize the "
@@ -151,20 +153,20 @@ msgid ""
 "gauging_changes.html#diff-shades) ensures this is implemented correctly."
 msgstr ""
 
-#: ../../../contributing/the_basics.md:83
+#: ../../../contributing/the_basics.md:84
 msgid ""
 "If the change is implemented under the `--preview` or `--unstable` style, "
-"please include the change in the [Future Style document](https://black."
-"readthedocs.io/en/latest/the_black_code_style/future_style.html) instead. "
-"Additionally, please ensure you include the changelog entry under the "
-"dedicated \"Preview style\" heading."
+"please include the change in the [Future Style document](https://"
+"black.readthedocs.io/en/latest/the_black_code_style/future_style.html) "
+"instead. Additionally, please ensure you include the changelog entry under "
+"the dedicated \"Preview style\" heading."
 msgstr ""
 
-#: ../../../contributing/the_basics.md:89
+#: ../../../contributing/the_basics.md:90
 msgid "Testing"
 msgstr ""
 
-#: ../../../contributing/the_basics.md:91
+#: ../../../contributing/the_basics.md:92
 msgid ""
 "All aspects of the _Black_ style should be tested. PRs are welcome to add "
 "tests for parts of Black that aren't covered by existing tests. "
@@ -172,7 +174,7 @@ msgid ""
 "test cases for it before we close it, if they don't exist already."
 msgstr ""
 
-#: ../../../contributing/the_basics.md:96
+#: ../../../contributing/the_basics.md:97
 msgid ""
 "It's a good practice to follow Test-Driven Development: If you're fixing a "
 "bug, first add a test. Run it to confirm it fails, then fix the bug, and run "
@@ -180,13 +182,13 @@ msgid ""
 "all changes you make."
 msgstr ""
 
-#: ../../../contributing/the_basics.md:100
+#: ../../../contributing/the_basics.md:101
 msgid ""
 "Whenever possible, tests should be created as files in the `tests/data/"
 "cases` directory. These files consist of up to three parts:"
 msgstr ""
 
-#: ../../../contributing/the_basics.md:103
+#: ../../../contributing/the_basics.md:104
 msgid ""
 "A line that starts with `# flags: ` followed by a set of command-line "
 "options. For example, if the line is `# flags: --preview --skip-magic-"
@@ -201,53 +203,53 @@ msgid ""
 "options are used."
 msgstr ""
 
-#: ../../../contributing/the_basics.md:113
+#: ../../../contributing/the_basics.md:114
 msgid "A block of Python code used as input for the formatter."
 msgstr ""
 
-#: ../../../contributing/the_basics.md:114
+#: ../../../contributing/the_basics.md:115
 msgid ""
 "The line `# output`, followed by the output of _Black_ when run on the "
 "previous block. If this is omitted, the test asserts that _Black_ will leave "
 "the input code unchanged."
 msgstr ""
 
-#: ../../../contributing/the_basics.md:117
+#: ../../../contributing/the_basics.md:118
 msgid "Test Arguments"
 msgstr ""
 
-#: ../../../contributing/the_basics.md:119
+#: ../../../contributing/the_basics.md:120
 msgid "Run tests on a specific python version:"
 msgstr ""
 
-#: ../../../contributing/the_basics.md:121
+#: ../../../contributing/the_basics.md:122
 msgid "(.venv)$ tox -e py314\n"
 msgstr ""
 
-#: ../../../contributing/the_basics.md:125
+#: ../../../contributing/the_basics.md:126
 msgid "Run an individual test:"
 msgstr ""
 
-#: ../../../contributing/the_basics.md:127
+#: ../../../contributing/the_basics.md:128
 msgid "(.venv)$ pytest -k <test name>\n"
 msgstr ""
 
-#: ../../../contributing/the_basics.md:131
+#: ../../../contributing/the_basics.md:132
 msgid "Pass arguments to pytest:"
 msgstr ""
 
-#: ../../../contributing/the_basics.md:133
+#: ../../../contributing/the_basics.md:134
 msgid "(.venv)$ tox -e py -- --no-cov\n"
 msgstr ""
 
-#: ../../../contributing/the_basics.md:137
+#: ../../../contributing/the_basics.md:138
 msgid ""
-"_Black_ also has two unique CLI options that serve to help depug failing "
+"_Black_ also has two unique CLI options that serve to help debug failing "
 "test files in `tests/data/`. These can be passed to `pytest` through `tox` "
 "as shown above, or directly into pytest if not using `tox`."
 msgstr ""
 
-#: ../../../contributing/the_basics.md:141
+#: ../../../contributing/the_basics.md:142
 msgid ""
 "`--print-full-tree` prints the full concrete syntax tree (CST) upon a "
 "failing test. Both the CST after parsing the input (\"actual\") and the CST "
@@ -255,41 +257,41 @@ msgid ""
 "fail with different formatting outputs but the same CST."
 msgstr ""
 
-#: ../../../contributing/the_basics.md:146
+#: ../../../contributing/the_basics.md:147
 msgid "(.venv)$ tox -e py -- --print-full-tree\n"
 msgstr ""
 
-#: ../../../contributing/the_basics.md:150
+#: ../../../contributing/the_basics.md:151
 msgid ""
 "`--print-tree-diff` prints the diff of the two CSTs described above upon a "
-"failing test. This is the default. To turn it off pass `--print-tree-"
-"diff=False`."
+"failing test. This is the default. To turn it off pass `--no-print-tree-"
+"diff`."
 msgstr ""
 
-#: ../../../contributing/the_basics.md:153
-msgid "(.venv)$ tox -e py -- --print-tree-diff=False\n"
+#: ../../../contributing/the_basics.md:154
+msgid "(.venv)$ tox -e py -- --no-print-tree-diff\n"
 msgstr ""
 
-#: ../../../contributing/the_basics.md:157
+#: ../../../contributing/the_basics.md:158
 msgid "Docs Testing"
 msgstr ""
 
-#: ../../../contributing/the_basics.md:159
+#: ../../../contributing/the_basics.md:160
 msgid "If you make changes to docs, you can test they still build locally:"
 msgstr ""
 
-#: ../../../contributing/the_basics.md:161
+#: ../../../contributing/the_basics.md:162
 msgid ""
 "(.venv)$ pip install --group docs\n"
 "(.venv)$ pip install -e \".[d]\"\n"
 "(.venv)$ sphinx-build -a -b html -W docs/ docs/_build/\n"
 msgstr ""
 
-#: ../../../contributing/the_basics.md:167
+#: ../../../contributing/the_basics.md:168
 msgid "Thank You!"
 msgstr ""
 
-#: ../../../contributing/the_basics.md:169
+#: ../../../contributing/the_basics.md:170
 msgid ""
 "Thanks again for your interest in improving the project! You're taking "
 "action when most people decide to sit and watch."

@@ -37,9 +37,9 @@
     "branch" : "main",
     "commit" : 
     {
-      "date" : "2026-10-23 10:52:04 -0600",
-      "hash" : "165b9e293354760104fed7482c6466f510a44188",
-      "title" : "Fix crash on `# fmt: skip` on a bracket followed by `if`/`else` (#5586)"
+      "date" : "2026-12-25 19:37:01 -0700",
+      "hash" : "f958484d6643629abad0bed06a971d19e323ad3e",
+      "title" : "Keep comments with their item when removing parentheses in subscripts (#5980)"
     }
   },
   "type" : "branch",
